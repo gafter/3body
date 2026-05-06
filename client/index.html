@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3body — N-Body Gravity</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <h1>3body</h1>
+      <p class="muted">N-body gravity, G = 1, adaptive DOPRI5(4)</p>
+
+      <section>
+        <h2>Scenario</h2>
+        <label>
+          <span>Type</span>
+          <select id="scenario"></select>
+        </label>
+        <div class="row">
+          <label>
+            <span>n</span>
+            <input id="bodyCount" type="number" min="1" max="50" value="10">
+          </label>
+          <label>
+            <span>seed</span>
+            <input id="seed" type="number" min="0" value="1">
+          </label>
+        </div>
+        <div class="row">
+          <button id="loadBtn">Load</button>
+          <button id="randomizeBtn">Randomize</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Run</h2>
+        <div class="row">
+          <button id="pauseBtn">Pause</button>
+          <button id="stepBtn" title="Advance simulation by one user-supplied dt">Step</button>
+          <button id="resetBtn" title="Reset adaptive integrator state">Reset</button>
+        </div>
+        <label>
+          <span>Speed (<span id="speedLabel">1.00x</span>)</span>
+          <input id="speedSlider" type="range" min="-3" max="3" step="0.01" value="0">
+        </label>
+      </section>
+
+      <section>
+        <h2>View</h2>
+        <p class="hint">Drag = pan &middot; wheel = zoom &middot; shift+drag = rotate &middot;
+          double-click empty = add body &middot; click = select &middot; right-click = delete</p>
+        <div class="row">
+          <label class="check">
+            <input id="trailsToggle" type="checkbox" checked>
+            <span>Trails</span>
+          </label>
+          <label class="check">
+            <input id="vectorsToggle" type="checkbox">
+            <span>Velocity arrows</span>
+          </label>
+        </div>
+        <div class="row">
+          <label class="check">
+            <input id="centerOnComToggle" type="checkbox">
+            <span>Follow COM</span>
+          </label>
+          <button id="resetViewBtn">Reset view</button>
+        </div>
+      </section>
+
+      <section id="inspector" class="hidden">
+        <h2>Selected body</h2>
+        <div class="kv">
+          <div>id</div><div id="iId">-</div>
+          <div>mass</div><div><input id="iMass" type="number" step="0.01" min="0.0001"></div>
+          <div>x</div><div><input id="iX" type="number" step="0.01"></div>
+          <div>y</div><div><input id="iY" type="number" step="0.01"></div>
+          <div>vx</div><div><input id="iVx" type="number" step="0.001"></div>
+          <div>vy</div><div><input id="iVy" type="number" step="0.001"></div>
+        </div>
+        <div class="row">
+          <button id="iApplyBtn">Apply</button>
+          <button id="iDeleteBtn" class="danger">Delete</button>
+          <button id="iCloseBtn">Close</button>
+        </div>
+      </section>
+
+      <footer>
+        <span id="connStatus" class="status disconnected">disconnected</span>
+      </footer>
+    </aside>
+
+    <main>
+      <canvas id="canvas"></canvas>
+      <div id="hud">
+        <div><span class="lbl">t</span><span id="hT">0.000</span></div>
+        <div><span class="lbl">n</span><span id="hN">0</span></div>
+        <div><span class="lbl">E</span><span id="hE">0</span></div>
+        <div><span class="lbl">L</span><span id="hL">0</span></div>
+        <div><span class="lbl">dE/E</span><span id="hDE">0</span></div>
+        <div><span class="lbl">dL/L</span><span id="hDL">0</span></div>
+        <div><span class="lbl">dt</span><span id="hDt">0</span></div>
+        <div><span class="lbl">fps</span><span id="hFps">0</span></div>
+      </div>
+      <div id="message" class="hidden"></div>
+    </main>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

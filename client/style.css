@@ -1,0 +1,199 @@
+:root {
+  --bg: #0b0f1a;
+  --bg2: #11172a;
+  --panel: #131a2b;
+  --panel2: #1a2238;
+  --border: #2a3550;
+  --text: #d8dfee;
+  --muted: #8893a8;
+  --accent: #7ad7ff;
+  --accent2: #ffa07a;
+  --danger: #ff7878;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+#app {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  height: 100vh;
+}
+
+#sidebar {
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 16px 16px 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#sidebar h1 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  letter-spacing: 1px;
+  font-weight: 600;
+  color: var(--accent);
+}
+#sidebar h2 {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+#sidebar section {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+#sidebar section.hidden { display: none; }
+
+#sidebar label {
+  display: block;
+  margin: 6px 0;
+}
+#sidebar label > span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+#sidebar label.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+}
+#sidebar label.check > span {
+  display: inline;
+  font-size: 12px;
+  color: var(--text);
+  margin: 0;
+}
+#sidebar input[type="number"],
+#sidebar select,
+#sidebar input[type="range"] {
+  width: 100%;
+  background: var(--bg2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 6px;
+  font: inherit;
+}
+#sidebar input[type="range"] { padding: 0; }
+
+#sidebar .row {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+#sidebar .row > * { flex: 1; }
+#sidebar .row > label > span { display: block; }
+
+button {
+  background: var(--bg2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font: inherit;
+}
+button:hover { background: #1c2540; border-color: #3a486b; }
+button:active { transform: translateY(1px); }
+button.danger { color: var(--danger); border-color: #4a2a3a; }
+button.danger:hover { background: #3a1a26; }
+
+.muted { color: var(--muted); margin: 4px 0 8px; }
+.hint { font-size: 11px; color: var(--muted); margin: 0 0 8px; line-height: 1.4; }
+
+footer {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.status {
+  display: inline-block;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.status.connected { color: #7aff9b; border-color: #2a5a3a; background: #102a1a; }
+.status.disconnected { color: var(--danger); border-color: #4a2a3a; background: #2a1a22; }
+
+main {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #0e1626 0%, #050810 100%);
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+canvas.panning { cursor: grabbing; }
+canvas.rotating { cursor: ew-resize; }
+canvas.dragging { cursor: move; }
+
+#hud {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 12px;
+  padding: 10px 14px;
+  background: rgba(10, 14, 26, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 11px;
+  pointer-events: none;
+}
+#hud .lbl {
+  color: var(--muted);
+  margin-right: 4px;
+}
+#hud > div {
+  display: contents;
+}
+#hud span:not(.lbl) { color: var(--text); }
+
+#message {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(80, 30, 30, 0.9);
+  border: 1px solid #6a3a3a;
+  color: #ffcccc;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+#message.hidden { display: none; }
+
+#inspector .kv {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 4px 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+#inspector .kv > div { font-size: 12px; }
+#inspector .kv > div:nth-child(odd) { color: var(--muted); font-size: 11px; }
